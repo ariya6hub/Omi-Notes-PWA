@@ -74,14 +74,14 @@ class FloatingService : Service() {
     private fun showBubble() {
         val v = TextView(this).apply {
             text = "O"
-            textSize = 16f
+            textSize = 12f
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
-            background = bg(0xFF5865F2.toInt(), 22f)
+            background = bg(0xFF5865F2.toInt(), 15f)
             elevation = dp(8).toFloat()
         }
-        val p = WindowManager.LayoutParams(dp(40), dp(40), windowType, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
+        val p = WindowManager.LayoutParams(dp(25), dp(25), windowType, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
             gravity = Gravity.TOP or Gravity.START
             x = dp(12); y = dp(180)
         }
@@ -103,19 +103,19 @@ class FloatingService : Service() {
     private fun showPanel() {
         val outer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(12),dp(10),dp(12),dp(10))
+            setPadding(dp(8),dp(6),dp(8),dp(6))
             background = bg(0xFF202633.toInt(),18f)
             elevation=dp(12).toFloat()
         }
         val header = LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL }
-        header.addView(TextView(this).apply { text="GTA V Cheats"; textSize=18f; typeface=Typeface.DEFAULT_BOLD; setTextColor(Color.WHITE) }, LinearLayout.LayoutParams(0,dp(44),1f))
+        header.addView(TextView(this).apply { text="GTA V Cheats"; textSize=15f; typeface=Typeface.DEFAULT_BOLD; setTextColor(Color.WHITE) }, LinearLayout.LayoutParams(0,dp(36),1f))
         header.addView(Button(this).apply { text="×"; setOnClickListener { closePanel() } })
         outer.addView(header)
         val scroll=ScrollView(this)
         val list=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
         cheats.forEach { (name,code) ->
-            val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(5),dp(5),dp(5),dp(5)) }
-            row.addView(TextView(this).apply { text=name; textSize=13f; setTextColor(0xFFF1F3F8.toInt()) }, LinearLayout.LayoutParams(0,dp(48),1f))
+            val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(3),dp(2),dp(3),dp(2)) }
+            row.addView(TextView(this).apply { text=name; textSize=11f; setTextColor(0xFFF1F3F8.toInt()) }, LinearLayout.LayoutParams(0,dp(36),1f))
             row.addView(TextView(this).apply { text=code; textSize=12f; typeface=Typeface.MONOSPACE; setTextColor(Color.WHITE); gravity=Gravity.CENTER; setPadding(dp(6),0,dp(6),0) })
             row.addView(Button(this).apply {
                 text="Copy"
@@ -132,7 +132,7 @@ class FloatingService : Service() {
         scroll.addView(list)
         outer.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
         outer.addView(Button(this).apply { text="Hide Bubble"; setOnClickListener { closePanel(); stopSelf() } })
-        val p=WindowManager.LayoutParams((resources.displayMetrics.widthPixels*0.88).toInt(), (resources.displayMetrics.heightPixels*0.72).toInt(), windowType, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
+        val p=WindowManager.LayoutParams((resources.displayMetrics.widthPixels*0.76).toInt(), (resources.displayMetrics.heightPixels*0.55).toInt(), windowType, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
             gravity=Gravity.CENTER
         }
         panel=outer; panelParams=p; wm.addView(outer,p)
