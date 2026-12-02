@@ -1,41 +1,9 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#171a22">
-  <meta name="description" content="GTA V PC cheat codes with one-tap code copying, plus a tiny notes notebook.">
-  <title>GTA V PC Cheats · Omi Notes</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">O</span><div><strong>GTA V PC Cheats</strong><small>Omi Notes · Copy code only</small></div></div>
-    <button id="installBtn" class="icon-btn" hidden aria-label="Install app">↓</button>
-  </header>
-  <main class="wrap">
-    <section class="intro"><h1>GTA V Cheat Codes</h1><p>সব PC Story Mode cheat এক জায়গায়। Copy Code চাপলে শুধু code কপি হবে।</p><p class="notice">~ (tilde) চাপো → code লেখো → Enter। Cheats GTA Online-এ কাজ করে না। Cheat ব্যবহার করলে চলতি session-এ achievements বন্ধ থাকে।</p></section>
-    <section class="toolbar">
-      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search cheats..." autocomplete="off"></label>
-      <button id="copyAllBtn" class="primary">Copy All</button>
-    </section>
-    <section class="add-panel">
-      <div class="section-head"><h2>Cheat List &amp; Your Notes</h2><span id="noteCount" class="count">0 items</span></div>
-      <form id="noteForm">
-        <input id="titleInput" maxlength="80" placeholder="Title (e.g. My code)" aria-label="Note title">
-        <textarea id="bodyInput" rows="3" placeholder="Write or paste your note / code here..." required aria-label="Note content"></textarea>
-        <div class="form-row"><input id="categoryInput" maxlength="30" placeholder="Category (optional)" aria-label="Category"><button class="primary" type="submit">＋ Add Note</button></div>
-      </form>
-    </section>
-    <nav id="filters" class="filters" aria-label="Filter notes"><button class="filter active" data-filter="all">All</button></nav>
-    <section id="notesList" class="notes-list" aria-live="polite"></section>
-    <p id="emptyState" class="empty" hidden>No notes found. Add your first note above.</p>
-    <section class="data-tools"><button id="exportBtn" class="subtle">Export backup</button><button id="importBtn" class="subtle">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></section>
-    <footer>GTA V Story Mode · Stored on this device · No tracking</footer>
-  </main>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js" defer></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#202633"><meta name="description" content="GTA V PC cheat codes with one-tap copy."><title>GTA V PC Cheats · Omi Notes</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
+<body><header class="topbar"><div class="brand"><span class="brand-mark">O</span><div><strong>GTA V PC Cheats</strong><small>Omi Notes · Copy code only</small></div></div><button id="installBtn" class="icon-btn" hidden>↓</button></header>
+<main class="wrap"><h1 class="page-title">GTA V PC Cheats</h1><p class="subtitle">Cheat / Effect এবং Code — Copy চাপলে শুধু cheat code কপি হবে।</p>
+<div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search cheats..." autocomplete="off"></label><span id="cheatCount" class="count"></span></div>
+<div class="table-wrap"><table class="cheat-table"><thead><tr><th>Cheat / Effect</th><th>Code</th></tr></thead><tbody id="cheatRows"></tbody></table></div>
+<p class="notice">PC Story Mode: কিবোর্ডে ~ (tilde) চাপো, code লেখো, তারপর Enter। GTA Online-এ cheats কাজ করে না। Cheat ব্যবহার করলে চলতি session-এ achievements বন্ধ থাকে।</p>
+<section class="add-panel"><div class="section-head"><h2>Your Notes</h2><span id="noteCount" class="count">0 notes</span></div><form id="noteForm"><input id="titleInput" maxlength="80" placeholder="Title (optional)" aria-label="Note title"><textarea id="bodyInput" rows="3" placeholder="Write your own note..." required aria-label="Note content"></textarea><div class="form-row"><input id="categoryInput" maxlength="30" placeholder="Category (optional)" aria-label="Category"><button class="primary" type="submit">＋ Add Note</button></div></form></section>
+<nav id="filters" class="filters" hidden></nav><section id="notesList" class="notes-list"></section><p id="emptyState" class="empty" hidden>No notes yet.</p><div class="data-tools"><button id="copyAllBtn" class="subtle">Copy All Codes</button><button id="exportBtn" class="subtle">Export backup</button><button id="importBtn" class="subtle">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><footer>GTA V Story Mode · Notes stored on this device</footer></main><div id="toast" role="status" aria-live="polite"></div><script src="app.js" defer></script></body></html>
