@@ -11,7 +11,6 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.Color
 import android.graphics.PixelFormat
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.IBinder
@@ -20,6 +19,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -72,16 +72,18 @@ class FloatingService : Service() {
     }
     private fun bg(color: Int, radius: Float) = GradientDrawable().apply { setColor(color); cornerRadius = dp(radius.toInt()).toFloat() }
     private fun showBubble() {
-        val v = TextView(this).apply {
-            text = "O"
-            textSize = 12f
-            typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            background = bg(0xFF5865F2.toInt(), 15f)
+        val v = ImageView(this).apply {
+            setImageResource(R.drawable.omi_icon_foreground)
+            scaleType = ImageView.ScaleType.CENTER_INSIDE
+            setPadding(dp(3), dp(3), dp(3), dp(3))
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(0x805865F2.toInt())
+                setStroke(dp(1), 0x80A7F34A.toInt())
+            }
             elevation = dp(8).toFloat()
         }
-        val p = WindowManager.LayoutParams(dp(25), dp(25), windowType, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
+        val p = WindowManager.LayoutParams(dp(30), dp(30), windowType, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
             gravity = Gravity.TOP or Gravity.START
             x = dp(12); y = dp(180)
         }
@@ -108,7 +110,7 @@ class FloatingService : Service() {
             elevation=dp(12).toFloat()
         }
         val header = LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL }
-        header.addView(TextView(this).apply { text="GTA V Cheats"; textSize=15f; typeface=Typeface.DEFAULT_BOLD; setTextColor(Color.WHITE) }, LinearLayout.LayoutParams(0,dp(36),1f))
+        header.addView(TextView(this).apply { text="GTA V Cheats"; textSize=15f; typeface=android.graphics.Typeface.DEFAULT_BOLD; setTextColor(Color.WHITE) }, LinearLayout.LayoutParams(0,dp(36),1f))
         header.addView(Button(this).apply { text="×"; setOnClickListener { closePanel() } })
         outer.addView(header)
         val scroll=ScrollView(this)
@@ -116,7 +118,7 @@ class FloatingService : Service() {
         cheats.forEach { (name,code) ->
             val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(3),dp(2),dp(3),dp(2)) }
             row.addView(TextView(this).apply { text=name; textSize=11f; setTextColor(0xFFF1F3F8.toInt()) }, LinearLayout.LayoutParams(0,dp(36),1f))
-            row.addView(TextView(this).apply { text=code; textSize=12f; typeface=Typeface.MONOSPACE; setTextColor(Color.WHITE); gravity=Gravity.CENTER; setPadding(dp(6),0,dp(6),0) })
+            row.addView(TextView(this).apply { text=code; textSize=12f; typeface=android.graphics.Typeface.MONOSPACE; setTextColor(Color.WHITE); gravity=Gravity.CENTER; setPadding(dp(6),0,dp(6),0) })
             row.addView(Button(this).apply {
                 text="Copy"
                 setOnClickListener {
