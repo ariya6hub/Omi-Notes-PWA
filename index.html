@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171a22">
+  <meta name="description" content="A tiny, private notes app with one-tap copy.">
+  <title>Omi Notes</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">O</span><div><strong>Omi Notes</strong><small>Your quick-copy notebook</small></div></div>
+    <button id="installBtn" class="icon-btn" hidden aria-label="Install app">↓</button>
+  </header>
+  <main class="wrap">
+    <section class="toolbar">
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search notes..." autocomplete="off"></label>
+      <button id="copyAllBtn" class="primary">Copy All</button>
+    </section>
+    <section class="add-panel">
+      <div class="section-head"><h1>Your notes</h1><span id="noteCount" class="count">0 notes</span></div>
+      <form id="noteForm">
+        <input id="titleInput" maxlength="80" placeholder="Title (e.g. Super Jump)" aria-label="Note title">
+        <textarea id="bodyInput" rows="3" placeholder="Write or paste your note / code here..." required aria-label="Note content"></textarea>
+        <div class="form-row"><input id="categoryInput" maxlength="30" placeholder="Category (optional)" aria-label="Category"><button class="primary" type="submit">＋ Add Note</button></div>
+      </form>
+    </section>
+    <nav id="filters" class="filters" aria-label="Filter notes"><button class="filter active" data-filter="all">All</button></nav>
+    <section id="notesList" class="notes-list" aria-live="polite"></section>
+    <p id="emptyState" class="empty" hidden>No notes found. Add your first note above.</p>
+    <section class="data-tools"><button id="exportBtn" class="subtle">Export backup</button><button id="importBtn" class="subtle">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></section>
+    <footer>Stored on this device · No account · No tracking</footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
