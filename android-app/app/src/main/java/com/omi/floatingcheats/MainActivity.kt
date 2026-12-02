@@ -72,7 +72,7 @@ class MainActivity : Activity() {
         val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         actions.addView(Button(this).apply {
             text = "Copy All Codes"
-            setOnClickListener { copyCode(cheats.joinToString("\\n") { it.second }) }
+            setOnClickListener { copyCode(cheats.joinToString("\n") { it.second }) }
         }, LinearLayout.LayoutParams(0, dp(48), 1f))
         actions.addView(Button(this).apply {
             text = "Enable Floating"
@@ -105,7 +105,7 @@ class MainActivity : Activity() {
                     setPadding(dp(6), dp(3), dp(4), dp(3))
                 }
                 row.addView(TextView(this).apply {
-                    text = "$name\\n$code"
+                    text = "$name\n$code"
                     textSize = 13f
                     setTextColor(Color.WHITE)
                     setPadding(dp(4), dp(4), dp(4), dp(4))
@@ -130,8 +130,45 @@ class MainActivity : Activity() {
         root.addView(Button(this).apply {
             text = "Stop Floating Window"
             setOnClickListener { stopService(Intent(this@MainActivity, FloatingService::class.java)) }
-        }, LinearLayout.LayoutParams(-1, dp(46)))
+        }, LinearLayout.LayoutParams(-1, dp(42)))
+
+        val ownerCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(10), dp(7), dp(10), dp(7))
+            setBackgroundColor(0xFF252C39.toInt())
+        }
+        ownerCard.addView(TextView(this).apply {
+            text = "CREATOR / OWNER"
+            textSize = 11f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(0xFF9EABC0.toInt())
+        })
+        ownerCard.addView(TextView(this).apply {
+            text = "Contact the developer"
+            textSize = 14f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+        })
+        val contactRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        contactRow.addView(Button(this).apply {
+            text = "Facebook"
+            setOnClickListener { openContact("https://www.facebook.com/61561645647195") }
+        }, LinearLayout.LayoutParams(0, dp(42), 1f))
+        contactRow.addView(Button(this).apply {
+            text = "Telegram"
+            setOnClickListener { openContact("https://t.me/dark_shades1") }
+        }, LinearLayout.LayoutParams(0, dp(42), 1f))
+        ownerCard.addView(contactRow)
+        root.addView(ownerCard, LinearLayout.LayoutParams(-1, -2))
         setContentView(root)
+    }
+
+    private fun openContact(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: Exception) {
+            Toast.makeText(this, "Unable to open link", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun startFloating() {
