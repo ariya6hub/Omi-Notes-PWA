@@ -149,16 +149,22 @@ class MainActivity : Activity() {
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE)
         })
-        val contactRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        contactRow.addView(Button(this).apply {
+        ownerCard.addView(TextView(this).apply {
             text = "Facebook"
+            textSize = 14f
+            setTextColor(0xFF79AFFF.toInt())
+            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            setPadding(0, dp(7), 0, dp(7))
             setOnClickListener { openContact("https://www.facebook.com/61561645647195") }
-        }, LinearLayout.LayoutParams(0, dp(42), 1f))
-        contactRow.addView(Button(this).apply {
+        })
+        ownerCard.addView(TextView(this).apply {
             text = "Telegram"
+            textSize = 14f
+            setTextColor(0xFF55C7F2.toInt())
+            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            setPadding(0, dp(7), 0, dp(7))
             setOnClickListener { openContact("https://t.me/dark_shades1") }
-        }, LinearLayout.LayoutParams(0, dp(42), 1f))
-        ownerCard.addView(contactRow)
+        })
         root.addView(ownerCard, LinearLayout.LayoutParams(-1, -2))
         setContentView(root)
     }
