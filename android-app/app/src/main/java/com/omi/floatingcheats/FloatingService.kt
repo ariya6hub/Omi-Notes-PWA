@@ -74,14 +74,14 @@ class FloatingService : Service() {
     private fun showBubble() {
         val v = TextView(this).apply {
             text = "O"
-            textSize = 22f
+            textSize = 16f
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
-            background = bg(0xFF5865F2.toInt(), 30f)
+            background = bg(0xFF5865F2.toInt(), 22f)
             elevation = dp(8).toFloat()
         }
-        val p = WindowManager.LayoutParams(dp(58), dp(58), windowType, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
+        val p = WindowManager.LayoutParams(dp(40), dp(40), windowType, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
             gravity = Gravity.TOP or Gravity.START
             x = dp(12); y = dp(180)
         }
